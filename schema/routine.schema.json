@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contextos.dev/schemas/routine.schema.json",
+  "title": "Registered Routine",
+  "description": "One scheduled automation, declared before it is allowed to run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "purpose", "owner", "host", "state", "cadence", "actions"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "host": { "type": "string", "minLength": 1 },
+    "state": { "enum": ["live", "testing", "paused", "retired"] },
+    "cadence": { "type": "string", "minLength": 1 },
+    "actions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["read", "write", "draft", "publish", "send", "spend", "deploy", "merge", "delete", "credentials"]
+      }
+    },
+    "run_log": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "kill": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "approved_by": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "retired_on": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "notes": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] }
+  }
+}

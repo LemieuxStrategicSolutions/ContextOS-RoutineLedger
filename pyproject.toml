@@ -1,0 +1,33 @@
+[project]
+name = "contextos-routineledger"
+version = "0.1.0"
+description = "A registry and health monitor for scheduled automations: no silent automations, no silent failures"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0,<7"]
+keywords = ["automation", "cron", "registry", "health", "agents", "context"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/LemieuxStrategicSolutions/ContextOS-RoutineLedger"
+Repository = "https://github.com/LemieuxStrategicSolutions/ContextOS-RoutineLedger"
+Issues = "https://github.com/LemieuxStrategicSolutions/ContextOS-RoutineLedger/issues"
+
+[project.scripts]
+routineledger = "contextos_routineledger.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
