@@ -96,6 +96,19 @@ Run against a JSONL run log — `{"routine": "...", "at": "<iso8601>", "ok": tru
 
 Cadence is a plain interval (`every 15m`, `every 2 hours`, `every 1 week`) — deliberately not cron. Cron says when a job is *scheduled*; this only needs to know how long a gap is suspicious. A non-interval cadence is allowed and reported as uncheckable rather than silently skipped.
 
+## Beyond routine health: the machine and the system
+
+Routine health assumes two things it can't check itself: that the *host* is alive, and
+that the *system* the routines maintain isn't drifting while every loop runs green. Both
+have working patterns in `docs/`, distilled from a production deployment:
+
+- [`docs/machine-heartbeats.md`](docs/machine-heartbeats.md) — a dedicated liveness beat
+  per always-on machine (a side-effect log is not a heartbeat; a dead machine cannot
+  report that it is dead).
+- [`docs/nightly-invariants.md`](docs/nightly-invariants.md) — a nightly no-LLM audit of
+  the system's own artifacts that escalates onto the owner's daily surface, plus the
+  weekly review tier that proposes rule *diffs* instead of reports.
+
 ## Use it with ContextOS
 
 ```bash
